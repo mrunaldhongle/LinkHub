@@ -17,7 +17,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 # Authentication
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 # Tailwind CSS
 gem "tailwindcss-rails", "~> 3.3"
