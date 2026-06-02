@@ -4,25 +4,25 @@ A full-stack **link-in-bio** application built with **Ruby on Rails 8**, **Postg
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---|---|
-| 🔐 Authentication | Devise — register, login, forgot password, profile management |
-| 🔗 Link Management | Create, edit, delete, reorder (drag & drop), toggle visibility |
-| 👤 Public Profile | Beautiful Linktree-style page at `/:username` |
-| 📊 Analytics | Click tracking, daily stats, Chartkick charts |
-| 🎨 Theme System | Dark / Light mode, saved per-user in the database |
-| 🖼️ Media Uploads | Avatar + banner via Active Storage |
-| 🌐 Social Icons | Twitter/X, Instagram, GitHub, LinkedIn, YouTube, TikTok |
-| 📱 Mobile-First | Responsive sidebar, touch-friendly UI |
-| 🔳 QR Codes | SVG QR code for every profile |
-| 🛡️ Admin Panel | User management, platform analytics |
-| 📦 Production Ready | Docker, docker-compose, PostgreSQL, env vars |
+|  Authentication | Devise — register, login, forgot password, profile management |
+|  Link Management | Create, edit, delete, reorder (drag & drop), toggle visibility |
+|  Public Profile | Beautiful Linktree-style page at `/:username` |
+|  Analytics | Click tracking, daily stats, Chartkick charts |
+|  Theme System | Dark / Light mode, saved per-user in the database |
+|  Media Uploads | Avatar + banner via Active Storage |
+|  Social Icons | Twitter/X, Instagram, GitHub, LinkedIn, YouTube, TikTok |
+|  Mobile-First | Responsive sidebar, touch-friendly UI |
+|  QR Codes | SVG QR code for every profile |
+|  Admin Panel | User management, platform analytics |
+|  Production Ready | Docker, docker-compose, PostgreSQL, env vars |
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Ruby 3.4+
@@ -60,7 +60,7 @@ Visit **http://localhost:3000**
 
 ---
 
-## 🐳 Docker Setup
+##  Docker Setup
 
 ```bash
 # Copy env file
@@ -74,13 +74,13 @@ Start the Rails Server (Terminal 1)
 In this first terminal, run the command to start the Ruby web server:
 ruby bin/rails server
  Start the Tailwind CSS Compiler (Terminal 2)
-run:ruby bin/rails tailwindcss:watch
+run: rails server
 # Visit http://localhost:3000
 ```
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ```
 users
@@ -119,7 +119,7 @@ link_clicks
 
 ---
 
-## 🏗️ Tech Stack
+## Tech Stack
 
 - **Rails 8.1** — MVC framework
 - **PostgreSQL** — Database
@@ -134,7 +134,7 @@ link_clicks
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 app/
