@@ -1,0 +1,9 @@
+<% content_for :title, "Add Link" %>
+<% content_for :page_title, "Add New Link" %>
+
+<div class="max-w-2xl mx-auto">
+  <div class="card">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Add a New Link</h2>
+    <%= render "links/form", link: @link %>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<%= form_with model: link, class: "space-y-5" do |f| %>
+  <!-- Errors -->
+  <% if link.errors.any? %>
+    <div class="p-4 rounded-xl bg-red-50 border border-red-200 dark:bg-red-900/20 dark:border-red-700">
+      <p class="text-sm font-semibold text-red-700 dark:text-red-300 mb-1"><%= pluralize(link.errors.count, "error") %> prevented this link from being saved:</p>
+      <ul class="list-disc list-inside text-sm text-red-600 dark:text-red-400 space-y-0.5">
+        <% link.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Title", class: "label" %>
+    <%= f.text_field :title, class: "input", placeholder: "e.g. My Website, Twitter, Portfolio…" %>
+  </div>
+
+  <div>
+    <%= f.label :url, "URL", class: "label" %>
+    <%= f.url_field :url, class: "input", placeholder: "https://example.com" %>
+  </div>
+
+  <div>
+    <%= f.label :icon, "Icon / Emoji (optional)", class: "label" %>
+    <%= f.text_field :icon, class: "input", placeholder: "🌐 or any emoji", maxlength: 4 %>
+    <p class="text-xs text-gray-400 mt-1">Single emoji recommended</p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :bg_color, "Background Color", class: "label" %>
+      <div class="flex items-center gap-3">
+        <%= f.color_field :bg_color, class: "w-10 h-10 rounded-lg border border-gray-200 cursor-pointer" %>
+        <%= f.text_field :bg_color, class: "input flex-1", placeholder: "#ffffff" %>
+      </div>
+    </div>
+    <div>
+      <%= f.label :text_color, "Text Color", class: "label" %>
+      <div class="flex items-center gap-3">
+        <%= f.color_field :text_color, class: "w-10 h-10 rounded-lg border border-gray-200 cursor-pointer" %>
+        <%= f.text_field :text_color, class: "input flex-1", placeholder: "#000000" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.check_box :active, class: "w-5 h-5 rounded text-brand-500 border-gray-300 focus:ring-brand-400" %>
+    <%= f.label :active, "Make link visible on profile", class: "text-sm font-medium text-gray-700 dark:text-gray-300" %>
+  </div>
+
+  <div class="flex gap-3 pt-2">
+    <%= f.submit link.persisted? ? "Update Link" : "Add Link",
+          class: "btn-primary flex-1 justify-center" %>
+    <%= link_to "Cancel", dashboard_path, class: "btn-secondary flex-1 justify-center" %>
+  </div>
+<% end %>

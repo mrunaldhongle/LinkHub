@@ -1,0 +1,2 @@
+<%= turbo_stream.prepend "links-container", partial: "links/link_card", locals: { link: @link } %>
+<%= turbo_stream.append "toast-container", partial: "layouts/flash_turbo", locals: { message: "Link added!", type: "success" } %>

@@ -1,0 +1,42 @@
+<!-- Devise Login Page -->
+<div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 py-16 bg-pattern">
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <span class="text-white text-2xl">🔗</span>
+      </div>
+      <h1 class="text-2xl font-black text-gray-900 dark:text-white">Welcome back</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Sign in to your LinkHub account</p>
+    </div>
+
+    <div class="card">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+        <div>
+          <%= f.label :email, class: "label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
+        </div>
+        <div>
+          <%= f.label :password, class: "label" %>
+          <%= f.password_field :password, autocomplete: "current-password", class: "input" %>
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+            <%= f.check_box :remember_me, class: "rounded text-brand-500 border-gray-300 focus:ring-brand-400" %>
+            Remember me
+          </label>
+          <% if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+            <%= link_to "Forgot password?", new_password_path(resource_name),
+                  class: "text-sm text-brand-500 hover:text-brand-600 font-medium" %>
+          <% end %>
+        </div>
+        <%= f.submit "Sign In", class: "btn-primary w-full justify-center py-3 text-base" %>
+      <% end %>
+    </div>
+
+    <p class="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
+      Don't have an account?
+      <%= link_to "Create one free", new_user_registration_path, class: "text-brand-500 hover:text-brand-600 font-semibold" %>
+    </p>
+  </div>
+</div>

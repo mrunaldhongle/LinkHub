@@ -1,0 +1,108 @@
+<% content_for :title, "Admin Dashboard" %>
+<% content_for :page_title, "Admin Panel" %>
+
+<div class="space-y-6">
+  <!-- Stats -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="stat-card">
+      <div class="stat-icon bg-blue-50 dark:bg-blue-900/30">
+        <svg class="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Total Users</p>
+        <p class="text-2xl font-bold text-gray-900 dark:text-white"><%= @total_users %></p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-brand-50 dark:bg-brand-900/30">
+        <svg class="w-6 h-6 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/></svg>
+      </div>
+      <div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Total Links</p>
+        <p class="text-2xl font-bold text-gray-900 dark:text-white"><%= @total_links %></p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-orange-50 dark:bg-orange-900/30">
+        <svg class="w-6 h-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+      </div>
+      <div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Total Clicks</p>
+        <p class="text-2xl font-bold text-gray-900 dark:text-white"><%= @total_clicks %></p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon bg-emerald-50 dark:bg-emerald-900/30">
+        <svg class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+      </div>
+      <div>
+        <p class="text-sm text-gray-500 dark:text-gray-400">New Today</p>
+        <p class="text-2xl font-bold text-gray-900 dark:text-white"><%= @new_users_today %></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart + Top Links -->
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="card">
+      <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4">Platform Clicks (30 days)</h3>
+      <%= line_chart @clicks_by_day, height: "200px", colors: ["#6366f1"], legend: false %>
+    </div>
+    <div class="card">
+      <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4">🔥 Top Links</h3>
+      <div class="space-y-3">
+        <% @top_links.each_with_index do |link, i| %>
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 text-xs font-bold flex items-center justify-center"><%= i + 1 %></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-gray-900 dark:text-white truncate"><%= link.title %></p>
+              <p class="text-xs text-gray-400 truncate">@<%= link.user.username %></p>
+            </div>
+            <span class="text-sm font-bold text-brand-500"><%= link.click_count %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Users Table -->
+  <div class="card overflow-hidden p-0">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+      <h3 class="text-base font-bold text-gray-900 dark:text-white">Recent Users</h3>
+      <%= link_to "View All", admin_users_path, class: "text-sm text-brand-500 hover:text-brand-600 font-medium" %>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/50 text-left">
+            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Links</th>
+            <th class="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Joined</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+          <% @recent_users.each do |user| %>
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                    <%= user.username.first.upcase %>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-900 dark:text-white"><%= user.display_name || user.username %></p>
+                    <p class="text-xs text-gray-400">@<%= user.username %></p>
+                  </div>
+                  <% if user.admin? %>
+                    <span class="badge-purple">Admin</span>
+                  <% end %>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300"><%= user.links.count %></td>
+              <td class="px-6 py-4 text-sm text-gray-400"><%= user.created_at.strftime("%b %d, %Y") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

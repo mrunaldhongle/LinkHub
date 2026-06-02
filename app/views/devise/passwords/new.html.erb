@@ -1,0 +1,26 @@
+<!-- Devise Forgot Password Page -->
+<div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4 py-16 bg-pattern">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <span class="text-white text-2xl">🔑</span>
+      </div>
+      <h1 class="text-2xl font-black text-gray-900 dark:text-white">Reset your password</h1>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">We'll send you a reset link via email</p>
+    </div>
+
+    <div class="card">
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-5" }) do |f| %>
+        <div>
+          <%= f.label :email, class: "label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input", placeholder: "you@example.com" %>
+        </div>
+        <%= f.submit "Send Reset Instructions", class: "btn-primary w-full justify-center py-3 text-base" %>
+      <% end %>
+    </div>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+      <%= link_to "← Back to sign in", new_user_session_path, class: "text-brand-500 hover:text-brand-600 font-medium" %>
+    </p>
+  </div>
+</div>

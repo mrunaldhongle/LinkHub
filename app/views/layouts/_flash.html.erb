@@ -1,0 +1,24 @@
+<!-- Flash Messages -->
+<% if notice.present? %>
+  <div id="flash-notice"
+       class="mx-4 sm:mx-6 mt-4 flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium dark:bg-emerald-900/30 dark:border-emerald-700 dark:text-emerald-300 animate-slide-down"
+       data-controller="flash">
+    <svg class="w-5 h-5 flex-shrink-0 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <%= notice %>
+    <button class="ml-auto text-emerald-600 hover:text-emerald-800" data-action="click->flash#dismiss">✕</button>
+  </div>
+<% end %>
+
+<% if alert.present? %>
+  <div id="flash-alert"
+       class="mx-4 sm:mx-6 mt-4 flex items-center gap-3 px-5 py-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium dark:bg-red-900/30 dark:border-red-700 dark:text-red-300 animate-slide-down"
+       data-controller="flash">
+    <svg class="w-5 h-5 flex-shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <%= alert %>
+    <button class="ml-auto text-red-600 hover:text-red-800" data-action="click->flash#dismiss">✕</button>
+  </div>
+<% end %>
