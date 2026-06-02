@@ -30,7 +30,7 @@ gem "chartkick"
 gem "groupdate"
 
 # QR Code generation
-gem "rqrcode", "~> 2.2"
+gem "rqrcode", "~> 3.2"
 
 # Pagination
 gem "pagy", "~> 9.3"
