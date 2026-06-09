@@ -33,7 +33,7 @@ gem "groupdate"
 gem "rqrcode", "~> 2.2"
 
 # Pagination
-gem "pagy", "~> 9.3"
+gem "pagy", "~> 43.5"
 
 # Background jobs / caching
 gem "solid_cache"
