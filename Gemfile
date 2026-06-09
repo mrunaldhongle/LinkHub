@@ -23,7 +23,7 @@ gem "devise", "~> 4.9"
 gem "tailwindcss-rails", "~> 3.3"
 
 # Image processing for Active Storage
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 
 # Analytics charts
 gem "chartkick"
