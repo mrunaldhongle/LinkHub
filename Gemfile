@@ -20,7 +20,7 @@ gem "jbuilder"
 gem "devise", "~> 4.9"
 
 # Tailwind CSS
-gem "tailwindcss-rails", "~> 3.3"
+gem "tailwindcss-rails", "~> 4.5"
 
 # Image processing for Active Storage
 gem "image_processing", "~> 1.2"
